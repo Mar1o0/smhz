@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#101A28"/>
+  <!-- Верхний изометрический куб (светло-голубой) -->
+  <polygon points="32,10 46,18 32,26 18,18" fill="#5CA4E6"/>
+  <polygon points="18,18 32,26 32,40 18,32" fill="#3D82C4"/>
+  <polygon points="46,18 32,26 32,40 46,32" fill="#1B4F8A"/>
+  <!-- Левый нижний куб -->
+  <polygon points="18,28 30,35 18,42 6,35" fill="#4C94D6"/>
+  <polygon points="6,35 18,42 18,54 6,47" fill="#2A69AF"/>
+  <polygon points="30,35 18,42 18,54 30,47" fill="#153E6E"/>
+  <!-- Правый нижний куб -->
+  <polygon points="46,28 58,35 46,42 34,35" fill="#4C94D6"/>
+  <polygon points="34,35 46,42 46,54 34,47" fill="#2A69AF"/>
+  <polygon points="58,35 46,42 46,54 58,47" fill="#153E6E"/>
+</svg>
