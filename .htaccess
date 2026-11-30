@@ -1,0 +1,70 @@
+# ЗАО «СтройМонтажХимЗащита» — конфигурация Apache для продакшена (https://smhz.by/)
+
+Options -Indexes
+ServerSignature Off
+AddDefaultCharset UTF-8
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Принудительный HTTPS и склейка www -> основной домен (только на боевом хостинге)
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?smhz\.by$ [NC]
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://smhz.by%{REQUEST_URI} [R=301,L]
+
+  # 301-редиректы со старых URL smhz.by (без потери SEO-веса)
+  RewriteRule ^reviews/?$ /reviews.html [R=301,L]
+  RewriteRule ^information/?$ /information.html [R=301,L]
+
+  RewriteRule ^anticor_protect/?$ /services.html#anticor_protect [R=301,L,NE]
+  RewriteRule ^clear_metall/?$ /services.html#clear_metall [R=301,L,NE]
+  RewriteRule ^hydroizolation/?$ /services.html#hydroizolation [R=301,L,NE]
+  RewriteRule ^lining/?$ /services.html#lining [R=301,L,NE]
+  RewriteRule ^brickwork/?$ /services.html#brickwork [R=301,L,NE]
+  RewriteRule ^floors/?$ /services.html#floors [R=301,L,NE]
+  RewriteRule ^fireprotect_works/?$ /services.html#fireprotect_works [R=301,L,NE]
+  RewriteRule ^warm_izolation/?$ /services.html#warm_izolation [R=301,L,NE]
+  RewriteRule ^shotcrete/?$ /services.html#shotcrete [R=301,L,NE]
+  RewriteRule ^gumming_works/?$ /services.html#gumming_works [R=301,L,NE]
+  RewriteRule ^manufacturing_fireprotected/?$ /services.html#manufacturing_fireprotected [R=301,L,NE]
+  RewriteRule ^equipment/?$ /services.html#equipment [R=301,L,NE]
+</IfModule>
+
+# Блокировка прямого доступа к служебным и конфиденциальным файлам
+<FilesMatch "(^\.|mail-config(\.example)?\.php$|\.(bak|conf|dist|fla|in[ci]|log|psd|sh|sql|swp)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/json "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 3 months"
+  ExpiresByType image/png "access plus 3 months"
+  ExpiresByType image/webp "access plus 3 months"
+  ExpiresByType image/svg+xml "access plus 3 months"
+</IfModule>

@@ -1,0 +1,2 @@
+# Локальные секреты SMTP не должны попадать в Git
+api/mail-config.php

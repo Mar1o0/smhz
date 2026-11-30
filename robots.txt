@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Host: https://smhz.by
+Sitemap: https://smhz.by/sitemap.xml
